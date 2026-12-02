@@ -1,54 +1,310 @@
-<!DOCTYPE html>
-<html lang="pt-br">
+<!doctype html>
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vinicios</title>
-    <link rel="stylesheet" href="estilos/style.css">
-    <link rel="stylesheet" href="estilos/datails.css ">
-    <script src="js/frontend.js" defer></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vinícios Salatiel — Portfólio</title>
+  <meta name="description" content="Portfólio de Vinícios Gabriel Salatiel, desenvolvedor web front-end e UX/UI em São Paulo." />
+  <meta name="theme-color" content="#5b4bff" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%235b4bff'/><text x='50%' y='56%' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='30' fill='white'>VS</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    /* LAYOUT 3 — BENTO GRID: tudo em blocos, visão geral numa tela */
+    :root {
+      --bg: #eceef2; --tile: #ffffff; --ink: #121417; --muted: #626875; --line: #dfe2e8;
+      --a: #5b4bff; --a-soft: #ebe8ff; --b: #ff8a3d; --c: #13c296; --dark: #121417; --on-dark: #f3f4f6;
+      --r: 24px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) { --bg: #0b0c0f; --tile: #16181d; --ink: #f0f1f4; --muted: #9298a5; --line: #252831; --a: #8b7fff; --a-soft: #221f3d; --dark: #f0f1f4; --on-dark: #121417; }
+    }
+    :root[data-theme="dark"] { --bg: #0b0c0f; --tile: #16181d; --ink: #f0f1f4; --muted: #9298a5; --line: #252831; --a: #8b7fff; --a-soft: #221f3d; --dark: #f0f1f4; --on-dark: #121417; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--ink); font: 400 15px/1.55 "DM Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3 { font-family: "Space Grotesk", sans-serif; letter-spacing: -.02em; line-height: 1.05; }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 20px; }
+
+    .top { display: flex; justify-content: space-between; align-items: center; padding: 8px 4px 20px; }
+    .top b { font-family: "Space Grotesk"; font-size: 18px; }
+    .top nav { display: flex; gap: 6px; align-items: center; }
+    .pill { padding: 8px 14px; border-radius: 99px; background: var(--tile); border: 1px solid var(--line); font-size: 14px; font-weight: 500; cursor: pointer; color: var(--ink); font-family: inherit; }
+    .pill:hover { border-color: var(--a); color: var(--a); }
+
+    .bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; grid-auto-flow: dense; }
+    .t { background: var(--tile); border: 1px solid var(--line); border-radius: var(--r); padding: 26px; position: relative; overflow: hidden; }
+    .t.hover { transition: transform .2s, box-shadow .2s; }
+    .t.hover:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -20px rgba(0,0,0,.25); }
+    .label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+
+    .hero { grid-column: span 8; grid-row: span 2; background: var(--a); color: #fff; border: 0; display: flex; flex-direction: column; justify-content: space-between; min-height: 380px; }
+    .hero .label { color: rgba(255,255,255,.75); }
+    .hero h1 { font-size: clamp(42px, 6.5vw, 84px); font-weight: 700; margin-top: 16px; }
+    .hero p { font-size: 18px; max-width: 520px; opacity: .9; margin-top: 16px; }
+    .hero .cta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 28px; }
+    .hero .cta a { padding: 12px 18px; border-radius: 14px; font-weight: 700; background: #fff; color: #2a1fb8; }
+    .hero .cta a.ghost { background: rgba(255,255,255,.14); color: #fff; }
+    .hero .cta a:hover { transform: translateY(-2px); }
+    .blob { position: absolute; right: -80px; top: -80px; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, var(--b), transparent 65%); opacity: .7; pointer-events: none; z-index: 0; }
+    .hero > div:not(.blob) { position: relative; z-index: 1; }
+
+    .status { grid-column: span 4; display: flex; flex-direction: column; gap: 10px; }
+    .status .now { display: flex; gap: 10px; align-items: center; font-weight: 700; font-family: "Space Grotesk"; font-size: 20px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 5px color-mix(in srgb, var(--c) 25%, transparent); flex: none; }
+    .status p { color: var(--muted); }
+
+    .loc { grid-column: span 2; display: flex; flex-direction: column; justify-content: space-between; background: var(--b); color: #1b0d00; border: 0; }
+    .loc .label { color: rgba(27,13,0,.65); }
+    .loc h3 { font-size: 22px; }
+    .cv { grid-column: span 2; display: flex; flex-direction: column; justify-content: space-between; background: var(--dark); color: var(--on-dark); border: 0; }
+    .cv .label { color: inherit; opacity: .6; }
+    .cv h3 { font-size: 22px; }
+    .cv .arrow { font-size: 32px; align-self: flex-end; transition: transform .2s; }
+    .cv:hover .arrow { transform: translate(4px, 4px); }
+
+    .proj { display: flex; flex-direction: column; gap: 12px; padding: 0; }
+    .proj .shot { aspect-ratio: 16/10; overflow: hidden; background: var(--a-soft); position: relative; }
+    .proj .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .5s; }
+    .proj:hover .shot img { transform: scale(1.04); }
+    .proj .shot svg { width: 100%; height: 100%; }
+    .proj .in { padding: 4px 22px 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .proj h3 { font-size: 22px; }
+    .proj p { color: var(--muted); font-size: 14px; }
+    .proj ul { list-style: none; display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+    .proj ul li::before { content: "✦ "; color: var(--a); }
+    .diff { background: var(--a-soft); border-left: 3px solid var(--a); border-radius: 12px; padding: 10px 14px; font-size: 14px; line-height: 1.5; color: var(--ink); }
+    .diff b { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--a); margin-bottom: 2px; }
+    .plinks { display: flex; gap: 8px; flex-wrap: wrap; }
+    .plinks a { padding: 9px 14px; border-radius: 12px; font-weight: 700; font-size: 14px; border: 1px solid var(--line); }
+    .plinks a.main { background: var(--a); color: #fff; border-color: var(--a); }
+    .plinks a:hover { border-color: var(--a); color: var(--a); }
+    .plinks a.main:hover { color: #fff; filter: brightness(1.1); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+    .tags span { font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: 99px; background: var(--a-soft); color: var(--a); }
+    .go { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 50%; background: var(--tile); display: grid; place-items: center; font-size: 18px; box-shadow: 0 4px 14px rgba(0,0,0,.15); z-index: 2; transition: transform .2s; }
+    .proj:hover .go { transform: rotate(45deg); background: var(--a); color: #fff; }
+    .p6 { grid-column: span 6; } .p4 { grid-column: span 4; } .p8 { grid-column: span 12; }
+    .p8 { flex-direction: row; } .p8 .shot { flex: 1.25; aspect-ratio: auto; min-height: 460px; } .p8 .in { flex: 1; padding: 30px; }
+
+    .exp { grid-column: span 7; }
+    .exp h2, .skills h2, .edu h2 { font-size: 26px; margin: 8px 0 18px; }
+    .row { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 14px 0; border-top: 1px solid var(--line); }
+    .row h3 { font-size: 17px; }
+    .row .role { color: var(--a); font-weight: 500; font-size: 14px; }
+    .row .when { color: var(--muted); font-size: 13px; text-align: right; }
+    .row p { grid-column: 1 / -1; color: var(--muted); font-size: 14px; }
+
+    .skills { grid-column: span 5; }
+    .sk { display: grid; gap: 10px; }
+    .sk div { padding: 12px 14px; border-radius: 14px; background: var(--bg); }
+    .sk b { font-family: "Space Grotesk"; display: block; font-size: 15px; }
+    .sk span { color: var(--muted); font-size: 13px; }
+
+    .edu { grid-column: span 5; }
+    .edu .row { grid-template-columns: 1fr; }
+    .lang { grid-column: span 2; display: flex; flex-direction: column; justify-content: space-between; background: var(--c); color: #00281d; border: 0; }
+    .lang .label { color: rgba(0,40,29,.6); }
+    .lang h3 { font-size: 34px; }
+
+    .contact { grid-column: span 4; background: var(--dark); color: var(--on-dark); border: 0; display: flex; flex-direction: column; gap: 14px; }
+    .contact .label { color: inherit; opacity: .6; }
+    .contact h2 { font-size: 34px; }
+    .contact p { opacity: .7; font-size: 14px; }
+    .contact .links { display: grid; gap: 8px; margin-top: auto; }
+    .contact .links a { padding: 12px 16px; border-radius: 14px; background: color-mix(in srgb, var(--on-dark) 10%, transparent); font-weight: 500; display: flex; justify-content: space-between; }
+    .contact .links a:hover { background: var(--a); color: #fff; }
+    footer { text-align: center; color: var(--muted); font-size: 13px; padding: 28px 0 8px; }
+
+    .duo { grid-column: span 2; display: grid; grid-template-rows: 1fr 1fr; gap: 14px; }
+    .duo .t { display: flex; flex-direction: column; justify-content: space-between; min-height: 150px; }
+    .duo > .t { grid-column: auto !important; }
+    .count { background: var(--a-soft); color: var(--a); border: 0; }
+    .count .label { color: inherit; opacity: .7; }
+    .count h3 { font-size: 44px; }
+    @media (max-width: 1000px) {
+      .duo { grid-column: span 12; grid-template-rows: none; grid-template-columns: 1fr 1fr; }
+      .hero, .p8, .exp, .skills, .edu, .contact { grid-column: span 12; }
+      .status, .p6, .p4 { grid-column: span 6; }
+      .loc, .cv, .lang { grid-column: span 3; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 16px; }
+      .bento > * { grid-column: span 12 !important; }
+      .loc, .cv, .lang { grid-column: span 6 !important; min-height: 140px; }
+      .p8 { flex-direction: column; } .p8 .shot { aspect-ratio: 16/10; min-height: 0; }
+      .top nav a { display: none; }
+      .hero { min-height: 0; }
+    }
+  </style>
 </head>
 <body>
-       
-       <div class="links">
-           <a href="https://github.com/Vgsalatiel" target="_blank"> GitHub</a>
-           <a href="#">Linkedin</a>
-       </div>
-    </header>
-    <main>
-       <div class="sobre">
-            <h3>sobre</h3>
-            <p>Me chamo Vinicios Gabriel Salatiel, tenho 24 anos e estou cursando análise e desenvolvimento de sistema pela instuição de ensino UNINOVE</p>
-       </div>
-       <main>
-        <div id="habilidades">
-            <div class="front">
-                <h4>Front-end</h4>
-                <picture onclick="front(0)">
-                    <source media="(max-width:1200px)" srcset="img\html_pq.png" >
-                    <img src="img/html.png" alt="HTML5">
-                </picture>
-            
-                <picture onclick="front(1)">
-                    <source media="(max-width:1200px)" srcset="img\css_pq.png">
-                    <img src="img/css.png" alt="CSS3">
-                </picture>
-                <picture onclick="front(2)">
-                    <source media="(max-width:1200px)" srcset="img\js_pq.png">
-                    <img src="img/js.png" alt="JavaScript">
-                </picture>
-            
-                <picture onclick="front(3)">
-                    <source media="(max-width:1200px)" srcset="img\wordpress_pq.png">
-                    <img src="img\wordpress.png" alt="WordPress">
-                </picture>
-                <div id="texto"></div>
-            </div>
-            <div id="textob"></div>
-        </div>
-       </main>
-        
-    </main>
+<div class="wrap">
+  <header class="top">
+    <b>vinícios.dev</b>
+    <nav>
+      <a class="pill" href="#projetos">Projetos</a>
+      <a class="pill" href="#experiencia">Experiência</a>
+      <a class="pill" href="#contato">Contato</a>
+      <button class="pill" id="theme" aria-label="Alternar tema">◐</button>
+    </nav>
+  </header>
+
+  <div class="bento">
+    <div class="t hero">
+      <div class="blob"></div>
+      <div>
+        <span class="label">Front-end · UX/UI</span>
+        <h1>Vinícios Gabriel Salatiel</h1>
+        <p>Faço interfaces em React, TypeScript e WordPress e trabalho com usabilidade, prototipação e acessibilidade.</p>
+      </div>
+      <div class="cta">
+        <a href="#projetos">Ver projetos ↓</a>
+        <a class="ghost" href="https://github.com/Vgsalatiel" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+
+    <div class="t status">
+      <span class="label">Agora</span>
+      <div class="now"><span class="dot"></span>Advanced Life Technologies</div>
+      <p>Desenvolvedor desde Jul 2026. Aberto a freelas e novos projetos.</p>
+    </div>
+    <div class="t loc"><span class="label">Base</span><h3>São Paulo – SP</h3></div>
+    <a class="t cv hover" href="Curriculo_Vinicios_Gabriel_Salatiel.pdf" download><span class="label">PDF</span><h3>Currículo</h3><span class="arrow">↘</span></a>
+
+    <a id="projetos" class="t proj hover p6" href="https://tecteach.netlify.app/" target="_blank" rel="noopener">
+      <span class="go">↗</span>
+      <div class="shot"><img src="img/escola-mais.png" alt="Tela de acesso do Escola+" loading="lazy" /></div>
+      <div class="in">
+        <span class="label">No ar · Web app</span>
+        <h3>Escola+ — Gestão Escolar</h3>
+        <p>Aplicação web para organizar a rotina escolar e as informações acadêmicas.</p>
+        <div class="diff"><b>Diferencial</b>Um sistema, dois públicos: a equipe da escola tem sua área de gestão e as famílias acompanham tudo por um portal próprio. Os dois podem ser instalados como app (PWA), sem precisar de loja.</div>
+        <div class="tags"><span>React</span><span>TypeScript</span><span>PWA</span><span>Netlify</span></div>
+      </div>
+    </a>
+
+    <a class="t proj hover p6" href="https://gestao-professor.netlify.app/" target="_blank" rel="noopener">
+      <span class="go">↗</span>
+      <div class="shot"><img src="img/diario-professor.png" alt="Tela de entrada do Diário de Professor" loading="lazy" /></div>
+      <div class="in">
+        <span class="label">No ar · Web app</span>
+        <h3>Diário de Professor</h3>
+        <p>Para o professor registrar turmas, alunos, notas, frequência e agenda de provas.</p>
+        <div class="diff"><b>Diferencial</b>Acaba com as planilhas soltas: a média é calculada automaticamente e toda a rotina da sala de aula fica num lugar só, com tema claro/escuro e instalável no celular.</div>
+        <div class="tags"><span>React</span><span>TypeScript</span><span>PWA</span><span>Netlify</span></div>
+      </div>
+    </a>
+
+    <div class="t proj hover p8">
+      <a class="go" href="https://marcenaria3d.netlify.app/" target="_blank" rel="noopener" aria-label="Abrir projeto">↗</a>
+      <a class="shot" href="https://marcenaria3d.netlify.app/" target="_blank" rel="noopener"><img style="object-position:42% 60%" src="img/marcenaria-3d.jpg" alt="Configurador 3D mostrando um guarda-roupa de madeira clara com portas abertas dentro de um quarto" loading="lazy" /></a>
+      <div class="in">
+        <span class="label">No ar · Front-end · 3D</span>
+        <h3>Marcenaria — Configurador 3D de móveis</h3>
+        <p>Site de marcenaria fictícia, feito para o portfólio, com um configurador de móveis planejados em 3D.</p>
+        <div class="diff"><b>Diferencial</b>O cliente monta o próprio móvel antes de pedir orçamento: escolhe tipo, medidas, material (MDF, MDP ou compensado) e paleta de cores, e vê o resultado em 3D, dentro de um cômodo, em tempo real.</div>
+        <ul>
+          <li>Móvel gerado por código a partir das medidas, não é um modelo pronto</li>
+          <li>Portas que abrem ou correm, modo wireframe e câmera livre</li>
+          <li>Three.js em classe TypeScript carregado sob demanda (React.lazy), então a landing continua leve</li>
+          <li>Começou em HTML/CSS/JS puro e foi migrado para SPA em React + TS</li>
+        </ul>
+        <div class="tags"><span>React</span><span>TypeScript</span><span>Three.js</span><span>Vite</span><span>React Router</span></div>
+        <div class="plinks"><a class="main" href="https://marcenaria3d.netlify.app/" target="_blank" rel="noopener">Abrir projeto ↗</a><a href="https://github.com/Vgsalatiel/marcenarias" target="_blank" rel="noopener">Código ↗</a></div>
+      </div>
+    </div>
+
+    <a class="t proj hover p6" href="https://amplificacore.netlify.app/" target="_blank" rel="noopener">
+      <span class="go">↗</span>
+      <div class="shot"><img src="img/amplifica.png" alt="Página inicial do Amplifica, site de descoberta musical e comunidade de rock" loading="lazy" /></div>
+      <div class="in">
+        <span class="label">No ar · Web app</span>
+        <h3>Amplifica — Descoberta musical</h3>
+        <p>Plataforma para descobrir álbuns, explorar discografias e acompanhar a cena rock, do underground brasileiro às grandes bandas internacionais.</p>
+        <div class="diff"><b>Diferencial</b>Une catálogo musical e comunidade num lugar só, com dados de discografia vindos do MusicBrainz.</div>
+        <div class="tags"><span>Web app</span><span>MusicBrainz</span><span>Netlify</span></div>
+      </div>
+    </a>
+
+    <a class="t proj hover p6" href="https://github.com/Vgsalatiel/Analise-de-dados---suicidio" target="_blank" rel="noopener">
+      <span class="go">↗</span>
+      <div class="shot">
+        <svg viewBox="0 0 400 250" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+          <rect width="400" height="250" fill="var(--a-soft)"/>
+          <path d="M50 210 H360 M50 210 V50" stroke="var(--muted)" stroke-opacity=".4" stroke-width="2"/>
+          <circle cx="70" cy="180" r="7" fill="var(--a)" opacity="0.45"/><circle cx="92" cy="172" r="7" fill="var(--a)" opacity="0.48"/><circle cx="110" cy="176" r="7" fill="var(--a)" opacity="0.52"/><circle cx="128" cy="160" r="7" fill="var(--a)" opacity="0.56"/><circle cx="146" cy="166" r="7" fill="var(--a)" opacity="0.59"/><circle cx="160" cy="150" r="7" fill="var(--a)" opacity="0.62"/><circle cx="178" cy="154" r="7" fill="var(--a)" opacity="0.66"/><circle cx="196" cy="140" r="7" fill="var(--a)" opacity="0.70"/><circle cx="214" cy="146" r="7" fill="var(--a)" opacity="0.73"/><circle cx="228" cy="128" r="7" fill="var(--a)" opacity="0.77"/><circle cx="246" cy="134" r="7" fill="var(--a)" opacity="0.80"/><circle cx="262" cy="120" r="7" fill="var(--a)" opacity="0.83"/><circle cx="280" cy="124" r="7" fill="var(--a)" opacity="0.87"/><circle cx="296" cy="108" r="7" fill="var(--a)" opacity="0.91"/><circle cx="314" cy="112" r="7" fill="var(--a)" opacity="0.94"/><circle cx="330" cy="96" r="7" fill="var(--a)" opacity="0.98"/>
+          <path d="M60 190 L345 92" stroke="var(--b)" stroke-width="4" stroke-linecap="round"/>
+          <rect x="250" y="168" width="96" height="30" rx="15" fill="var(--tile)"/>
+          <text x="298" y="188" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" fill="var(--a)">XGBoost</text>
+        </svg>
+      </div>
+      <div class="in">
+        <span class="label">Acadêmico · Ciência de dados</span>
+        <h3>Saúde Mental &amp; Economia (1990–2022)</h3>
+        <p>Trabalho do 5º semestre: análise de indicadores globais de saúde mental por região, país, sexo, faixa etária e geração, com cerca de 118 mil registros.</p>
+        <div class="diff"><b>Diferencial</b>Vai além dos gráficos descritivos: cruza os indicadores com PIB, PIB per capita e renda nacional bruta, testa a relação com regressão linear e treina um modelo XGBoost, avaliado com MAE, MSE e RMSE.</div>
+        <div class="tags"><span>Python</span><span>pandas</span><span>Seaborn</span><span>statsmodels</span><span>XGBoost</span><span>scikit-learn</span></div>
+      </div>
+    </a>
+
+    <div class="t exp" id="experiencia">
+      <span class="label">Carreira</span>
+      <h2>Experiência</h2>
+      <div class="row"><div><h3>Advanced Life Technologies</h3><span class="role">Desenvolvedor</span></div><span class="when">Jul 2026 – atual</span><p>Desenvolvedor em ambiente de tecnologia.</p></div>
+      <div class="row"><div><h3>DKMA Tecnologia</h3><span class="role">Desenvolvedor de Sites</span></div><span class="when">Mai 2024 – Jun 2026</span><p>Sites em WordPress. Criação e customização de páginas e temas conforme cada projeto.</p></div>
+      <div class="row"><div><h3>Ghazza Comunicação</h3><span class="role">Desenvolvedor de Sites</span></div><span class="when">Nov 2022 – Jun 2023</span><p>Desenvolvimento de sites em WordPress.</p></div>
+    </div>
+
+    <div class="t skills">
+      <span class="label">Stack</span>
+      <h2>Competências</h2>
+      <div class="sk">
+        <div><b>Front-end</b><span>HTML5, CSS3, JavaScript (ES6+), React, TypeScript, Vue.js</span></div>
+        <div><b>CMS e sites</b><span>WordPress, criação e customização de temas</span></div>
+        <div><b>UX/UI Design</b><span>Figma, wireframes, protótipos, Design Systems, arquitetura da informação</span></div>
+        <div><b>Usabilidade</b><span>Heurísticas de Nielsen, jornada do usuário, testes, WCAG</span></div>
+        <div><b>Programação</b><span>Python, scripts, automações e análise de dados</span></div>
+        <div><b>Ferramentas</b><span>Git, GitHub, Prisma, Supabase, PostgreSQL</span></div>
+      </div>
+    </div>
+
+    <div class="t edu">
+      <span class="label">Estudos</span>
+      <h2>Formação</h2>
+      <div class="row"><div><h3>Engenharia de Software</h3><span class="role">Universidade Estácio de Sá · cursando</span></div></div>
+      <div class="row"><div><h3>Análise e Desenvolvimento de Sistemas</h3><span class="role">UNINOVE · Mar 2022 – Mar 2025 · concluído</span></div></div>
+    </div>
+
+    <div class="duo">
+      <div class="t lang"><span class="label">Idioma</span><h3>Inglês</h3><span>Intermediário</span></div>
+      <div class="t count"><span class="label">Projetos</span><h3>5</h3><span>3 no ar · 2 no GitHub</span></div>
+    </div>
+
+    <div class="t contact" id="contato" style="grid-column: span 5">
+      <span class="label">Contato</span>
+      <h2>Vamos conversar?</h2>
+      <p>Aberto a novos projetos, freelas e oportunidades em front-end e UX/UI.</p>
+      <div class="links">
+        <a href="mailto:vgsalatiel@gmail.com">vgsalatiel@gmail.com <span>→</span></a>
+        <a href="https://wa.me/5511916944105" target="_blank" rel="noopener">WhatsApp <span>↗</span></a>
+        <a href="https://github.com/Vgsalatiel" target="_blank" rel="noopener">GitHub <span>↗</span></a>
+      </div>
+    </div>
+  </div>
+  <footer>© <span id="ano"></span> Vinícios Gabriel Salatiel · São Paulo – SP</footer>
+</div>
+<script>
+  document.getElementById('ano').textContent = new Date().getFullYear();
+  const root = document.documentElement;
+  try { const t = localStorage.getItem('tema'); if (t) root.dataset.theme = t; } catch (e) {}
+  document.getElementById('theme').addEventListener('click', () => {
+    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+    try { localStorage.setItem('tema', root.dataset.theme); } catch (e) {}
+  });
+</script>
 </body>
 </html>
